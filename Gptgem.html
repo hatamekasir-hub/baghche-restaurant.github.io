@@ -1,0 +1,3137 @@
+<!doctype html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>سیستم انبارگردانی و حقوق — رستوران باغچه (Cloud)</title>
+
+<style>
+
+  :root{
+
+    --bg: #0b0c0f;
+
+    --panel:#141823;
+
+    --text:#e7eaf0;
+
+    --muted:#aab2c0;
+
+    --brand:#7cc6ff;
+
+    --accent:#74d99f;
+
+    --danger:#ff7a7a;
+
+    --border:#232a3a;
+
+    --shadow: 0 8px 24px rgba(0,0,0,.35);
+
+    --input:#101522;
+
+  }
+
+  :root.light{
+
+    --bg:#f7f9fd; --panel:#ffffff; --text:#0d1b2a; --muted:#4f5d75;
+
+    --brand:#0b6bcb; --accent:#008f5a; --danger:#c0392b; --border:#dfe6ef; --shadow: 0 6px 18px rgba(13,27,42,.08); --input:#f0f4fa;
+
+  }
+
+  *{box-sizing:border-box}
+
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 Vazirmatn,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; overflow-x: hidden;}
+
+  header{position:sticky;top:0;z-index:10;background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+
+  header .brand{display:flex;gap:10px;align-items:center}
+
+  header .brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 4px 10px rgba(0,0,0,.2)}
+
+  header nav{display:flex;gap:8px;flex-wrap:wrap; align-items: center;}
+
+  header button, .btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;transition:.2s}
+
+  header button:hover,.btn:hover{filter:brightness(1.08)}
+
+  .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+
+  .btn.danger{background:var(--danger)}
+
+  .btn.success{background:var(--accent);color:#032515}
+
+  
+
+  .container{display:grid;grid-template-columns:260px 1fr;gap:14px;padding:14px}
+
+  aside{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:var(--shadow);height:calc(100dvh - 82px);position:sticky;top:70px;overflow:auto}
+
+  aside h3{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+
+  .menu{display:flex;flex-direction:column;gap:6px}
+
+  .menu button{all:unset;display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;color:var(--text);cursor:pointer}
+
+  .menu button.active, .menu button:hover{background:var(--input)}
+
+  main{display:block; min-width: 0;}
+
+  section.module{display:none;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+
+  section.module.active{display:block}
+
+  
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+  .field{display:flex;flex-direction:column;gap:6px}
+
+  .field label{font-size:12px;color:var(--muted)}
+
+  input[type="text"], input[type="number"], select, .date-input, textarea{
+
+    background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none; width: 100%;
+
+  }
+
+  input[readonly]{cursor:pointer}
+
+  
+
+  table{width:100%;border-collapse:separate;border-spacing:0 8px}
+
+  thead th{font-size:12px;color:var(--muted);text-align:right;padding:6px 8px}
+
+  tbody tr{background:var(--input)}
+
+  td{padding:8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+  tr td:first-child{border-radius:10px 0 0 10px}
+
+  tr td:last-child{border-radius:0 10px 10px 0}
+
+  
+
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 12px; flex-wrap: wrap;}
+
+  .toolbar .group{display:flex;gap:8px;flex-wrap:wrap}
+
+  .muted{color:var(--muted)}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--input);border:1px solid var(--border);color:var(--muted);padding:5px 8px;border-radius:999px;font-size:12px}
+
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 12px}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+
+  .flex{display:flex;gap:12px;align-items:stretch}
+
+  canvas{width:100%;height:240px;background:var(--input);border:1px solid var(--border);border-radius:10px}
+
+  
+
+  /* Jalali Date Picker */
+
+  .datepicker{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);z-index:100}
+
+  .datepicker .dlg{width:min(360px,92vw);background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:10px}
+
+  .dp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+
+  .dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+
+  .dp-grid button{all:unset;text-align:center;padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+
+  .dp-grid button:hover{background:var(--input)}
+
+  .dp-grid .muted{color:var(--muted)}
+
+  .dp-grid .sel{border-color:var(--brand)}
+
+  .dp-actions{display:flex;justify-content:space-between;margin-top:8px}
+
+  .tag{font-size:11px;padding:3px 6px;border-radius:8px;border:1px solid var(--border);color:var(--muted)}
+
+  .hidden{display:none}
+
+  .hr{height:1px;background:var(--border);margin:10px 0}
+
+  .foot-tools{display:flex;gap:8px;flex-wrap:wrap}
+
+  
+
+  .modal-backdrop { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+
+  .modal-content { background: var(--panel); padding: 20px; border-radius: 14px; width: min(400px, 90vw); box-shadow: var(--shadow); }
+
+  .modal-content h3 { margin-top: 0; }
+
+  .modal-actions { margin-top: 15px; display: flex; justify-content: flex-end; gap: 10px; }
+
+  
+
+  .menu-toggle {
+
+    display: none;
+
+    font-size: 24px;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--text);
+
+    padding: 0 10px;
+
+  }
+
+
+
+  /* Responsive Styles */
+
+  @media (max-width: 992px) {
+
+    .container {
+
+        grid-template-columns: 220px 1fr;
+
+    }
+
+    .grid-3, .kpi {
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+  }
+
+
+
+  @media (max-width: 768px) {
+
+    .container {
+
+        grid-template-columns: 1fr;
+
+        padding: 10px;
+
+        gap: 10px;
+
+    }
+
+    aside {
+
+        position: fixed;
+
+        top: 0;
+
+        right: 0;
+
+        width: 250px;
+
+        height: 100%;
+
+        z-index: 1001;
+
+        transform: translateX(100%);
+
+        transition: transform 0.3s ease-in-out;
+
+        border-radius: 0;
+
+        border-left: 1px solid var(--border);
+
+        border-right: none;
+
+    }
+
+    aside.open {
+
+        transform: translateX(0);
+
+    }
+
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+    .grid-3, .kpi {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .overlay {
+
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(0,0,0,0.5);
+
+        z-index: 1000;
+
+        display: none;
+
+    }
+
+    aside.open + .overlay {
+
+        display: block;
+
+    }
+
+
+
+    /* Responsive Table */
+
+    table { border-spacing: 0 10px; }
+
+    thead { display: none; }
+
+    tr {
+
+        display: block;
+
+        border-radius: 14px;
+
+        background: var(--input);
+
+        padding: 10px;
+
+        border: 1px solid var(--border);
+
+    }
+
+    td {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        text-align: left;
+
+        padding: 8px 4px;
+
+        border: none;
+
+        border-bottom: 1px solid var(--border);
+
+    }
+
+    td:last-child {
+
+        border-bottom: none;
+
+    }
+
+    td::before {
+
+        content: attr(data-label);
+
+        font-weight: bold;
+
+        color: var(--muted);
+
+        padding-left: 5px;
+
+    }
+
+    tr td:first-child, tr td:last-child {
+
+        border-radius: 0;
+
+    }
+
+  }
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="brand">
+
+    <button id="menuToggle" class="menu-toggle">☰</button>
+
+    <div class="logo" aria-hidden="true"></div>
+
+    <div>
+
+      <div style="font-weight:700">رستوران باغچه</div>
+
+      <div class="muted" style="font-size:12px">سیستم انبارگردانی و حقوق (Cloud)</div>
+
+    </div>
+
+  </div>
+
+  <nav>
+
+    <button id="toggleTheme" title="تغییر حالت">روشن/تاریک</button>
+
+    <div class="muted" style="font-size:12px; align-self:center;" id="authStatus">درحال اتصال...</div>
+
+  </nav>
+
+</header>
+
+
+
+<div class="container">
+
+  <aside>
+
+    <h3>ماژول‌ها</h3>
+
+    <div class="menu">
+
+      <button data-target="dashboard" class="active">داشبورد</button>
+
+      <button data-target="products">۱) لیست کالاها</button>
+
+      <button data-target="personnel">۲) مدیریت پرسنل</button>
+
+      <button data-target="stock">۳) ورودی/خروجی کالا</button>
+
+      <button data-target="payroll">۴) حقوق کارکنان</button>
+
+      <button data-target="reports">۵) گزارش‌ها</button>
+
+    </div>
+
+    <div class="hr"></div>
+
+    <h3 class="muted">ابزارهای اولیه</h3>
+
+    <button id="bulkImportBtn" class="btn secondary" style="width: 100%; margin-bottom: 8px;">بارگذاری اولیه کالاها</button>
+
+    <button id="bulkImportStockBtn" class="btn secondary" style="width: 100%;">بارگذاری سوابق انبار</button>
+
+    <div class="hr"></div>
+
+    <div class="foot-tools">
+
+      <span class="tag">مبتنی بر Firebase</span>
+
+      <span class="tag">همگام‌سازی زنده</span>
+
+      <span class="tag">تاریخ شمسی</span>
+
+    </div>
+
+  </aside>
+
+  <div class="overlay"></div>
+
+
+
+  <main>
+
+    <!-- Dashboard -->
+
+    <section id="dashboard" class="module active">
+
+      <div class="kpi">
+
+        <div class="card"><div class="muted">تعداد کالا</div><div id="kpiProducts" style="font-size:22px;font-weight:700">0</div></div>
+
+        <div class="card"><div class="muted">ارزش موجودی (تخمینی)</div><div id="kpiStockValue" style="font-size:22px;font-weight:700">0</div></div>
+
+        <div class="card"><div class="muted">هزینه حقوق ماه جاری</div><div id="kpiPayrollMonth" style="font-size:22px;font-weight:700">0</div></div>
+
+      </div>
+
+      <div class="grid-3">
+
+        <div class="card">
+
+          <div class="muted">ورودی/خروجی هفتگی</div>
+
+          <canvas id="chartStock"></canvas>
+
+        </div>
+
+        <div class="card">
+
+          <div class="muted">ارزش موجودی به تفکیک دسته</div>
+
+          <canvas id="chartCats"></canvas>
+
+        </div>
+
+        <div class="card">
+
+          <div class="muted">پرداخت حقوق (۳۰ روز اخیر)</div>
+
+          <canvas id="chartPayroll"></canvas>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Products -->
+
+    <section id="products" class="module">
+
+      <div class="toolbar">
+
+        <div class="group">
+
+          <input id="pSearch" type="text" placeholder="جستجوی کالا…" />
+
+        </div>
+
+        <div class="group">
+
+          <button id="pAdd" class="btn success">+ افزودن کالا</button>
+
+        </div>
+
+      </div>
+
+      <div class="grid-3">
+
+        <div class="card">
+
+          <div class="field"><label>نام محصول</label><input id="pName" type="text" placeholder="مثلاً برنج طارم"/></div>
+
+          <div class="field"><label>واحد</label><select id="pUnit"></select></div>
+
+          <div class="field"><label>دسته‌بندی</label><select id="pCat"></select></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="muted">راهنما</div>
+
+          <p>پس از افزودن، از این لیست برای ثبت ورودی/خروجی استفاده می‌شود. امکان ویرایش/حذف وجود دارد.</p>
+
+          <span class="pill">۳۰ واحد مرسوم</span> <span class="pill">۷ دسته‌بندی</span>
+
+        </div>
+
+        <div class="card">
+
+          <div class="muted">آمار سریع</div>
+
+          <div id="pStats"></div>
+
+        </div>
+
+      </div>
+
+      <div class="hr"></div>
+
+      <table>
+
+        <thead><tr><th>نام</th><th>واحد</th><th>دسته</th><th>اقدامات</th></tr></thead>
+
+        <tbody id="pBody"></tbody>
+
+      </table>
+
+    </section>
+
+
+
+    <!-- Personnel -->
+
+    <section id="personnel" class="module">
+
+        <div class="toolbar">
+
+            <h3>مدیریت پرسنل</h3>
+
+            <div class="group">
+
+                <button id="personSave" class="btn success">+ افزودن پرسنل</button>
+
+            </div>
+
+        </div>
+
+        <div class="grid-3">
+
+            <div class="card">
+
+                <div class="field"><label>نام و نام خانوادگی</label><input id="personName" type="text" placeholder="مثلاً علی رضایی" /></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="muted">راهنما</div>
+
+                <p>ابتدا پرسنل را در این بخش تعریف کنید، سپس از بخش «حقوق کارکنان» برای ثبت پرداخت‌ها استفاده نمایید.</p>
+
+            </div>
+
+             <div class="card">
+
+                <div class="muted">آمار سریع</div>
+
+                <div id="personStats"></div>
+
+            </div>
+
+        </div>
+
+        <div class="hr"></div>
+
+        <table>
+
+            <thead><tr><th>نام</th><th>اقدامات</th></tr></thead>
+
+            <tbody id="personnelBody"></tbody>
+
+        </table>
+
+    </section>
+
+
+
+    <!-- Stock IO -->
+
+    <section id="stock" class="module">
+
+      <div class="toolbar">
+
+        <div class="group">
+
+          <input id="sSearch" type="text" placeholder="فیلتر…" />
+
+          <select id="sTypeFilter">
+
+            <option value="">همه</option>
+
+            <option value="IN">ورودی</option>
+
+            <option value="OUT">خروجی</option>
+
+          </select>
+
+        </div>
+
+        <div class="group">
+
+          <button id="sAdd" class="btn success">+ ثبت عملیات</button>
+
+        </div>
+
+      </div>
+
+      <div class="grid-3">
+
+        <div class="card">
+
+          <div class="field"><label>کالا</label>
+
+            <input id="sProduct" type="text" placeholder="شروع به تایپ کنید…" autocomplete="off" />
+
+            <div id="sSuggest" class="card" style="position:relative;z-index:2;display:none;max-height:180px;overflow:auto"></div>
+
+          </div>
+
+          <div class="field"><label>واحد</label><input id="sUnit" type="text" readonly /></div>
+
+          <div class="field"><label>دسته‌بندی</label><input id="sCat" type="text" readonly /></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="field"><label>نوع عملیات</label>
+
+            <select id="sType"><option value="IN">ورود</option><option value="OUT">خروج</option></select>
+
+          </div>
+
+          <div class="field"><label>مقدار</label><input id="sQty" type="number" min="0" step="0.01" /></div>
+
+          <div class="field"><label>مبلغ کل</label><input id="sAmount" type="number" min="0" step="100" /></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="field"><label>تاریخ عملیات (شمسی)</label><input id="sDate" class="date-input" type="text" readonly placeholder="انتخاب تاریخ" /></div>
+
+          <div class="field" id="sPayWrap">
+
+            <label>روش پرداخت (برای ورودی)</label>
+
+            <select id="sPay">
+
+              <option value="">-- انتخاب --</option>
+
+              <option>بانک ملی</option><option>بانک مسکن</option><option>کارتخوان</option>
+
+            </select>
+
+          </div>
+
+          <div class="field"><label>&nbsp;</label><button id="sSave" class="btn success">ذخیره عملیات</button></div>
+
+        </div>
+
+      </div>
+
+      <div class="hr"></div>
+
+      <table>
+
+        <thead><tr><th>تاریخ</th><th>کالا</th><th>نوع</th><th>مقدار</th><th>مبلغ</th><th>پرداخت</th><th>اقدامات</th></tr></thead>
+
+        <tbody id="sBody"></tbody>
+
+      </table>
+
+    </section>
+
+
+
+    <!-- Payroll -->
+
+    <section id="payroll" class="module">
+
+      <div class="toolbar">
+
+        <div class="group">
+
+          <input id="prSearch" type="text" placeholder="جستجوی پرداخت…" />
+
+        </div>
+
+        <div class="group">
+
+          <button id="prAddPerson" class="btn secondary">مدیریت پرسنل</button>
+
+          <button id="prAddPay" class="btn success">+ ثبت حقوق</button>
+
+        </div>
+
+      </div>
+
+      <div class="grid-3">
+
+        <div class="card">
+
+          <div class="field"><label>پرسنل</label><select id="payPerson"></select></div>
+
+          <div class="field"><label>تاریخ (شمسی)</label><input id="payDate" class="date-input" type="text" readonly placeholder="انتخاب تاریخ" /></div>
+
+          <div class="field"><label>حقوق پایه</label><input id="payBase" type="number" min="0" step="1000" /></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="field"><label>کسری</label><input id="payDeduct" type="number" min="0" step="1000" value="0" /></div>
+
+          <div class="field"><label>بیمه</label><input id="payIns" type="number" min="0" step="1000" value="0" /></div>
+
+          <div class="field"><label>اضافه‌کار</label><input id="payOT" type="number" min="0" step="1000" value="0" /></div>
+
+        </div>
+
+        <div class="card">
+
+          <div class="field"><label>روش پرداخت</label>
+
+            <select id="payMethod"><option>بانک ملی</option><option>بانک مسکن</option><option>کارتخوان</option></select>
+
+          </div>
+
+          <div class="field"><label>مبلغ کل (محاسبه خودکار)</label><input id="payTotal" type="number" readonly /></div>
+
+          <div><button id="paySave" class="btn success">ذخیره پرداخت</button></div>
+
+        </div>
+
+      </div>
+
+      <div class="hr"></div>
+
+      <table>
+
+        <thead><tr><th>تاریخ</th><th>پرسنل</th><th>پایه</th><th>کسری</th><th>بیمه</th><th>اضافه‌کار</th><th>کل</th><th>روش</th><th>اقدامات</th></tr></thead>
+
+        <tbody id="prBody"></tbody>
+
+      </table>
+
+    </section>
+
+
+
+    <!-- Reports -->
+
+    <section id="reports" class="module">
+
+        <div class="card" style="margin-bottom: 12px;">
+
+            <div class="grid-3">
+
+                <div class="field"><label>از تاریخ</label><input id="rFrom" class="date-input" type="text" readonly /></div>
+
+                <div class="field"><label>تا تاریخ</label><input id="rTo" class="date-input" type="text" readonly /></div>
+
+                <div class="field"><label>دسته‌بندی (برای گزارش دسته)</label>
+
+                    <select id="rCat"></select>
+
+                </div>
+
+            </div>
+
+            <div style="margin-top: 10px;"><button id="rRun" class="btn">اجرای گزارش</button></div>
+
+        </div>
+
+
+
+        <div class="grid-3">
+
+            <div class="card">
+
+                <div class="muted">گزارش ورودی/خروجی + موجودی</div>
+
+                <div id="rStock"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="muted">گزارش دسته‌بندی</div>
+
+                <div id="rByCat"></div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="muted">گزارش روش‌های پرداخت</div>
+
+                <div id="rByPayment"></div>
+
+            </div>
+
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="muted">جزئیات رکوردها</div>
+
+        <table>
+
+            <thead><tr><th>تاریخ</th><th>بخش</th><th>شرح</th><th>مقدار/مبلغ</th></tr></thead>
+
+            <tbody id="rBody"></tbody>
+
+        </table>
+
+    </section>
+
+  </main>
+
+</div>
+
+
+
+<!-- Jalali Date Picker Modal -->
+
+<div class="datepicker" id="dpRoot" aria-hidden="true">
+
+  <div class="dlg">
+
+    <div class="dp-head">
+
+      <button id="dpPrev" class="btn secondary">ماه قبل</button>
+
+      <div><strong id="dpTitle"></strong></div>
+
+      <button id="dpNext" class="btn secondary">ماه بعد</button>
+
+    </div>
+
+    <div class="dp-grid" id="dpDays"></div>
+
+    <div class="dp-actions">
+
+      <button id="dpToday" class="btn">امروز</button>
+
+      <div style="display:flex;gap:8px">
+
+        <button id="dpCancel" class="btn secondary">انصراف</button>
+
+        <button id="dpOk" class="btn success">تأیید</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- Custom Modal for Confirmation -->
+
+<div id="customConfirm" class="modal-backdrop">
+
+    <div class="modal-content">
+
+        <h3 id="confirmTitle"></h3>
+
+        <p id="confirmText"></p>
+
+        <div class="modal-actions">
+
+            <button id="confirmCancel" class="btn secondary">انصراف</button>
+
+            <button id="confirmOk" class="btn danger">تایید</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script type="module">
+
+// Firebase SDK imports
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+import { 
+
+    getFirestore, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, 
+
+    onSnapshot, collection, query, where, getDocs, setLogLevel 
+
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+
+
+/* ====== DATA & CONSTANTS ====== */
+
+const UNITS = [
+
+  'کیلوگرم','گرم','تن','لیتر','میلی‌لیتر','عدد','بسته','کارتن','دستگاه','کیسه',
+
+  'جعبه','بسته‌بندی','توپ','شاخه','قوطی','شانه','بطر','گالن','پیمانه','سینی',
+
+  'ظرف','طغار','قرص','بطره','رول','پاکت','سطل','کیلومتر','متر','سانتی‌متر'
+
+];
+
+const CATS = ['مواد اولیه','نوشیدنی','یکبار مصرف','جاری','تره بار','بیمه','بیمه خصوصی'];
+
+const PAY_METHODS = ['بانک ملی','بانک مسکن','کارتخوان'];
+
+
+
+// This will now be a local cache, populated by Firestore
+
+const db = {
+
+  products: [],   // {id,name,unit,cat}
+
+  stock: [],      // {id, pid, type, qty, amount, pay, dateStr}
+
+  persons: [],    // {id,name}
+
+  payroll: []     // {id, personId, base,deduct,ins,ot,total,method, dateStr}
+
+};
+
+const $ = sel => document.querySelector(sel);
+
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+
+
+// --- Firebase Variables (will be provided by the environment) ---
+
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'baghche-app';
+
+const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+
+
+// --- Firebase Instances ---
+
+let firestore, auth, userId;
+
+let productsCol, stockCol, personsCol, payrollCol;
+
+
+
+
+
+/* ====== Custom Confirmation Modal ====== */
+
+function showConfirm(title, text) {
+
+    return new Promise((resolve) => {
+
+        $('#confirmTitle').textContent = title;
+
+        $('#confirmText').textContent = text;
+
+        const confirmModal = $('#customConfirm');
+
+        confirmModal.style.display = 'flex';
+
+
+
+        $('#confirmOk').onclick = () => {
+
+            confirmModal.style.display = 'none';
+
+            resolve(true);
+
+        };
+
+        $('#confirmCancel').onclick = () => {
+
+            confirmModal.style.display = 'none';
+
+            resolve(false);
+
+        };
+
+    });
+
+}
+
+
+
+
+
+/* ====== THEME ====== */
+
+(function themeInit(){
+
+  const t = localStorage.getItem('theme')||'dark';
+
+  if(t==='light') document.documentElement.classList.add('light');
+
+  $('#toggleTheme').onclick=()=>{
+
+    document.documentElement.classList.toggle('light');
+
+    localStorage.setItem('theme', document.documentElement.classList.contains('light')?'light':'dark');
+
+  };
+
+})();
+
+
+
+/* ====== MODULE & MOBILE NAVIGATION ====== */
+
+const aside = $('aside');
+
+function switchModule(targetId) {
+
+    $$('.menu button').forEach(x=>x.classList.remove('active'));
+
+    const btn = $(`.menu button[data-target="${targetId}"]`);
+
+    if (btn) btn.classList.add('active');
+
+    $$('.module').forEach(m=>m.classList.remove('active'));
+
+    $('#'+targetId).classList.add('active');
+
+    if(targetId==='dashboard') drawAllCharts();
+
+    aside.classList.remove('open'); // Close menu on selection
+
+}
+
+$$('.menu button').forEach(b=>{
+
+  b.onclick=() => switchModule(b.dataset.target);
+
+});
+
+$('#menuToggle').onclick = () => aside.classList.toggle('open');
+
+$('.overlay').onclick = () => aside.classList.remove('open');
+
+
+
+
+
+/* ====== FILL SELECTS ====== */
+
+function fillSelect(sel, arr){ sel.innerHTML = arr.map(x=>`<option>${x}</option>`).join(''); }
+
+fillSelect($('#pUnit'), UNITS);
+
+fillSelect($('#pCat'), CATS);
+
+fillSelect($('#rCat'), ['(همه)',...CATS]);
+
+fillSelect($('#payMethod'), PAY_METHODS);
+
+
+
+/* ====== JALALI DATE UTILS (STRING-BASED) ====== */
+
+const jp = {
+
+    g2j: function(gy, gm, gd) {
+
+        const date = new Date(gy, gm - 1, gd);
+
+        const formatted = new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+
+            year: 'numeric',
+
+            month: '2-digit',
+
+            day: '2-digit'
+
+        }).format(date);
+
+        const parts = formatted.split('/');
+
+        return [parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2])];
+
+    },
+
+    j2g: function(jy, jm, jd) {
+
+        // This is an approximation and only used for the date picker's initial day of week calculation
+
+        const gYear = jy - 622;
+
+        return [gYear, jm, jd];
+
+    },
+
+    fmtJ: (jy,jm,jd)=>`${jy}/${String(jm).padStart(2,'0')}/${String(jd).padStart(2,'0')}`,
+
+    todayStr: function() {
+
+        const today = new Date();
+
+        const [jy, jm, jd] = this.g2j(today.getFullYear(), today.getMonth() + 1, today.getDate());
+
+        return this.fmtJ(jy, jm, jd);
+
+    },
+
+    humanJ: function(dateStr) {
+
+        if (!dateStr || !/^\d{4}\/\d{2}\/\d{2}$/.test(dateStr)) return '—';
+
+        const parts = dateStr.split('/');
+
+        const jy = parseInt(parts[0], 10);
+
+        const jm = parseInt(parts[1], 10);
+
+        const jd = parseInt(parts[2], 10);
+
+        const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+        if (jm > 0 && jm <= 12) {
+
+            return `${jd} ${months[jm-1]} ${jy}`;
+
+        }
+
+        return dateStr;
+
+    },
+
+    lastNDays: function(n) {
+
+        const dates = [];
+
+        const today = new Date();
+
+        for (let i = 0; i < n; i++) {
+
+            const d = new Date();
+
+            d.setDate(today.getDate() - i);
+
+            const [jy, jm, jd] = this.g2j(d.getFullYear(), d.getMonth() + 1, d.getDate());
+
+            dates.push(this.fmtJ(jy, jm, jd));
+
+        }
+
+        return dates.reverse();
+
+    }
+
+};
+
+
+
+/* ====== DATE PICKER (MODIFIED FOR STRINGS) ====== */
+
+const dp = {
+
+  openInput:null, sel:{jy:0,jm:0,jd:0}, cur:{jy:0,jm:0},
+
+  open(input, presetStr = null){
+
+    this.openInput=input;
+
+    let jy, jm, jd;
+
+    const today = new Date();
+
+    if (presetStr && /^\d{4}\/\d{2}\/\d{2}$/.test(presetStr)) {
+
+        [jy, jm, jd] = presetStr.split('/').map(Number);
+
+    } else {
+
+        [jy, jm, jd] = jp.g2j(today.getFullYear(), today.getMonth() + 1, today.getDate());
+
+    }
+
+    this.sel={jy,jm,jd}; this.cur={jy,jm};
+
+    this.render();
+
+    $('#dpRoot').style.display='flex';
+
+  },
+
+  close(){ $('#dpRoot').style.display='none'; },
+
+  render(){
+
+    const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+    $('#dpTitle').textContent = `${months[this.cur.jm-1]} ${this.cur.jy}`;
+
+    const grid = $('#dpDays'); grid.innerHTML='';
+
+    ['ش','ی','د','س','چ','پ','ج'].forEach(d=>grid.insertAdjacentHTML('beforeend', `<div class="muted" style="text-align:center">${d}</div>`));
+
+    
+
+    const [gy, gm, gd] = jp.j2g(this.cur.jy, this.cur.jm, 1);
+
+    const firstDayOfMonth = new Date(gy, gm, gd); 
+
+    const shift = (firstDayOfMonth.getDay() + 1) % 7;
+
+
+
+    for(let i=0;i<shift;i++) grid.insertAdjacentHTML('beforeend','<div></div>');
+
+    const daysInMonth = this.cur.jm<=6?31:(this.cur.jm<=11?30:29); 
+
+    for(let d=1; d<=daysInMonth; d++){
+
+      const btn = document.createElement('button');
+
+      btn.textContent=d;
+
+      if(d===this.sel.jd && this.cur.jm===this.sel.jm && this.cur.jy===this.sel.jy) btn.classList.add('sel');
+
+      btn.onclick=()=>{ this.sel.jd=d; this.sel.jm=this.cur.jm; this.sel.jy=this.cur.jy; this.render(); };
+
+      grid.appendChild(btn);
+
+    }
+
+  }
+
+};
+
+$('#dpPrev').onclick=()=>{ dp.cur.jm--; if(dp.cur.jm<1){dp.cur.jm=12; dp.cur.jy--;} dp.render(); };
+
+$('#dpNext').onclick=()=>{ dp.cur.jm++; if(dp.cur.jm>12){dp.cur.jm=1; dp.cur.jy++;} dp.render(); };
+
+$('#dpToday').onclick=()=>{ 
+
+    const today = new Date();
+
+    const [jy, jm, jd] = jp.g2j(today.getFullYear(), today.getMonth() + 1, today.getDate());
+
+    dp.sel={jy,jm,jd}; dp.cur={jy,jm}; dp.render(); 
+
+};
+
+$('#dpCancel').onclick=()=>dp.close();
+
+$('#dpOk').onclick=()=>{
+
+  const {jy,jm,jd}=dp.sel; 
+
+  const dateStr = jp.fmtJ(jy,jm,jd);
+
+  dp.openInput.value = jp.humanJ(dateStr);
+
+  dp.openInput.dataset.dateStr = dateStr;
+
+  dp.close();
+
+};
+
+$$('.date-input').forEach(inp=>{
+
+  inp.addEventListener('click', ()=> dp.open(inp, inp.dataset.dateStr));
+
+  inp.addEventListener('keydown', e=>e.preventDefault());
+
+});
+
+
+
+/* ====== HELPERS ====== */
+
+function fmtNum(x){ return new Intl.NumberFormat('fa-IR').format(x||0); }
+
+function parseJInput(inp){
+
+  return inp.dataset.dateStr || jp.todayStr();
+
+}
+
+function findProductByName(name){ return db.products.find(p=>p.name.trim()===name.trim()); }
+
+function productById(pid){ return db.products.find(p=>p.id===pid); }
+
+function personById(id){ return db.persons.find(p=>p.id===id); }
+
+
+
+/* ====== PRODUCTS ====== */
+
+function renderProducts(){
+
+  const q = $('#pSearch').value?.trim();
+
+  const list = db.products.filter(p=>!q || p.name.includes(q));
+
+  $('#pBody').innerHTML = list.map(p=>`
+
+    <tr>
+
+      <td data-label="نام">${p.name}</td>
+
+      <td data-label="واحد" class="muted">${p.unit}</td>
+
+      <td data-label="دسته"><span class="pill">${p.cat}</span></td>
+
+      <td data-label="اقدامات">
+
+        <div class="group">
+
+            <button class="btn secondary" onclick="editProduct('${p.id}')">ویرایش</button>
+
+            <button class="btn danger" onclick="delProduct('${p.id}')">حذف</button>
+
+        </div>
+
+      </td>
+
+    </tr>`).join('');
+
+  $('#pStats').innerHTML = `<div>تعداد: <b>${fmtNum(db.products.length)}</b></div>`;
+
+  $('#kpiProducts').textContent = fmtNum(db.products.length);
+
+}
+
+async function addProduct(){
+
+  const name=$('#pName').value.trim(); const unit=$('#pUnit').value; const cat=$('#pCat').value;
+
+  if(!name) return alert('نام محصول را وارد کنید');
+
+  if(findProductByName(name)) return alert('این نام قبلاً ثبت شده است');
+
+  try {
+
+    await addDoc(productsCol, {name, unit, cat});
+
+    $('#pName').value='';
+
+  } catch(e) { console.error("Error adding product: ", e); alert('خطا در افزودن کالا'); }
+
+}
+
+async function editProduct(id){
+
+  const p = db.products.find(x=>x.id===id); if(!p) return;
+
+  const name = prompt('نام محصول', p.name); if(!name) return;
+
+  const unit = prompt('واحد', p.unit) || p.unit;
+
+  const cat = prompt('دسته‌بندی', p.cat) || p.cat;
+
+  try {
+
+    await updateDoc(doc(productsCol, id), {name, unit, cat});
+
+  } catch(e) { console.error("Error updating product: ", e); alert('خطا در ویرایش کالا'); }
+
+}
+
+async function delProduct(id){
+
+  if(!await showConfirm('حذف کالا؟', 'آیا از حذف این کالا اطمینان دارید؟ این عمل قابل بازگشت نیست.')) return;
+
+  try {
+
+    await deleteDoc(doc(productsCol, id));
+
+  } catch(e) { console.error("Error deleting product: ", e); alert('خطا در حذف کالا'); }
+
+}
+
+$('#pAdd').onclick=addProduct;
+
+$('#pSearch').oninput=renderProducts;
+
+
+
+/* ====== PERSONNEL ====== */
+
+function renderPersonnel() {
+
+    $('#personnelBody').innerHTML = db.persons.map(p => `
+
+        <tr>
+
+            <td data-label="نام">${p.name}</td>
+
+            <td data-label="اقدامات">
+
+                <div class="group">
+
+                    <button class="btn secondary" onclick="editPerson('${p.id}')">ویرایش</button>
+
+                    <button class="btn danger" onclick="delPerson('${p.id}')">حذف</button>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+    `).join('');
+
+    $('#personStats').innerHTML = `<div>تعداد: <b>${fmtNum(db.persons.length)}</b></div>`;
+
+}
+
+async function addPerson() {
+
+    const name = $('#personName').value.trim();
+
+    if (!name) return alert('نام پرسنل را وارد کنید');
+
+    if (db.persons.find(p => p.name === name)) return alert('این نام قبلاً ثبت شده است');
+
+    try {
+
+        await addDoc(personsCol, { name });
+
+        $('#personName').value = '';
+
+    } catch(e) { console.error("Error adding person: ", e); alert('خطا در افزودن پرسنل'); }
+
+}
+
+async function editPerson(id) {
+
+    const p = personById(id); if (!p) return;
+
+    const newName = prompt('نام جدید پرسنل', p.name);
+
+    if (newName && newName.trim()) {
+
+        try {
+
+            await updateDoc(doc(personsCol, id), { name: newName.trim() });
+
+        } catch(e) { console.error("Error updating person: ", e); alert('خطا در ویرایش پرسنل'); }
+
+    }
+
+}
+
+async function delPerson(id) {
+
+    if (!await showConfirm('حذف پرسنل؟', 'سوابق حقوق این فرد باقی می‌ماند. آیا از حذف خود پرسنل اطمینان دارید؟')) return;
+
+    try {
+
+        await deleteDoc(doc(personsCol, id));
+
+    } catch(e) { console.error("Error deleting person: ", e); alert('خطا در حذف پرسنل'); }
+
+}
+
+$('#personSave').onclick = addPerson;
+
+
+
+/* ====== STOCK IO ====== */
+
+function suggestProducts(){
+
+  const box=$('#sSuggest'); const q=$('#sProduct').value.trim();
+
+  if(!q){ box.style.display='none'; return; }
+
+  const items=db.products.filter(p=>p.name.includes(q)).slice(0,8);
+
+  if(!items.length){ box.style.display='none'; return; }
+
+  box.innerHTML = items.map(p=>`<div style="padding:8px;border-bottom:1px solid var(--border);cursor:pointer" data-id="${p.id}">${p.name} <span class="muted">(${p.unit} • ${p.cat})</span></div>`).join('');
+
+  box.style.display='block';
+
+  box.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{
+
+    const p=productById(el.dataset.id);
+
+    $('#sProduct').value=p.name; $('#sUnit').value=p.unit; $('#sCat').value=p.cat; box.style.display='none';
+
+  });
+
+}
+
+$('#sProduct').oninput=suggestProducts;
+
+$('#sType').onchange=()=>{ $('#sPayWrap').style.display = ($('#sType').value==='IN')?'block':'none'; };
+
+
+
+async function saveStock(){
+
+  const prod = findProductByName($('#sProduct').value.trim());
+
+  if(!prod) return alert('کالای معتبر انتخاب کنید (از پیشنهادها)');
+
+  const type = $('#sType').value;
+
+  const qty = Number($('#sQty').value); if(!(qty>0)) return alert('مقدار معتبر وارد کنید');
+
+  const amount = Number($('#sAmount').value||0);
+
+  const pay = type==='IN' ? ($('#sPay').value||'') : '';
+
+  const dateStr = parseJInput($('#sDate'));
+
+
+
+  const newRecord = {pid:prod.id, type, qty, amount, pay, dateStr};
+
+  try {
+
+    await addDoc(stockCol, newRecord);
+
+    $('#sQty').value=''; $('#sAmount').value=''; $('#sDate').value=''; $('#sDate').dataset.dateStr='';
+
+  } catch(e) { console.error("Error saving stock: ", e); alert('خطا در ذخیره عملیات'); }
+
+}
+
+$('#sSave').onclick=saveStock;
+
+
+
+function renderStock(){
+
+  const q=$('#sSearch').value.trim();
+
+  const ftype=$('#sTypeFilter').value;
+
+  const rows = db.stock
+
+    .filter(r=>!ftype || r.type===ftype)
+
+    .filter(r=>{
+
+      if(!q) return true;
+
+      const p=productById(r.pid);
+
+      return p?.name.includes(q) || (r.pay||'').includes(q);
+
+    })
+
+    .sort((a,b)=>b.dateStr.localeCompare(a.dateStr));
+
+
+
+  $('#sBody').innerHTML = rows.map(r=>{
+
+    const p=productById(r.pid)||{name:'—',unit:'—',cat:'—'};
+
+    return `<tr>
+
+      <td data-label="تاریخ">${jp.humanJ(r.dateStr)}</td>
+
+      <td data-label="کالا">${p.name} <span class="muted">(${p.unit})</span></td>
+
+      <td data-label="نوع">${r.type==='IN' ? '<span class="pill">ورودی</span>' : '<span class="pill">خروجی</span>'}</td>
+
+      <td data-label="مقدار">${fmtNum(r.qty)}</td>
+
+      <td data-label="مبلغ">${fmtNum(r.amount||0)}</td>
+
+      <td data-label="پرداخت">${r.type==='IN'?(r.pay||'—'):'—'}</td>
+
+      <td data-label="اقدامات">
+
+        <div class="group">
+
+            <button class="btn secondary" onclick="editStock('${r.id}')">ویرایش</button>
+
+            <button class="btn danger" onclick="delStock('${r.id}')">حذف</button>
+
+        </div>
+
+      </td>
+
+    </tr>`;
+
+  }).join('');
+
+}
+
+$('#sSearch').oninput=renderStock; $('#sTypeFilter').onchange=renderStock;
+
+
+
+async function editStock(id){
+
+  const r=db.stock.find(x=>x.id===id); if(!r) return;
+
+  const qty = Number(prompt('مقدار', r.qty) ?? r.qty);
+
+  const amt = Number(prompt('مبلغ کل', r.amount) ?? r.amount);
+
+  const pay = r.type==='IN' ? (prompt('روش پرداخت', r.pay||'') ?? r.pay) : '';
+
+  try {
+
+    await updateDoc(doc(stockCol, id), {qty, amount:amt, pay});
+
+  } catch(e) { console.error("Error updating stock: ", e); alert('خطا در ویرایش عملیات'); }
+
+}
+
+async function delStock(id){
+
+  if(!await showConfirm('حذف رکورد؟', 'آیا از حذف این رکورد انبار اطمینان دارید؟')) return;
+
+  try {
+
+    await deleteDoc(doc(stockCol, id));
+
+  } catch(e) { console.error("Error deleting stock: ", e); alert('خطا در حذف عملیات'); }
+
+}
+
+
+
+/* ====== PAYROLL ====== */
+
+function renderPayroll(){
+
+  $('#payPerson').innerHTML = db.persons.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+
+  
+
+  const q = $('#prSearch').value.trim().toLowerCase();
+
+  const rows = db.payroll
+
+    .filter(r => {
+
+        if (!q) return true;
+
+        const person = personById(r.personId);
+
+        return person && person.name.toLowerCase().includes(q);
+
+    })
+
+    .sort((a,b)=>b.dateStr.localeCompare(a.dateStr))
+
+    .map(r=>{
+
+      const person = personById(r.personId)||{name:'—'};
+
+      return `<tr>
+
+        <td data-label="تاریخ">${jp.humanJ(r.dateStr)}</td>
+
+        <td data-label="پرسنل">${person.name}</td>
+
+        <td data-label="پایه">${fmtNum(r.base)}</td>
+
+        <td data-label="کسری">${fmtNum(r.deduct)}</td>
+
+        <td data-label="بیمه">${fmtNum(r.ins)}</td>
+
+        <td data-label="اضافه‌کار">${fmtNum(r.ot)}</td>
+
+        <td data-label="کل">${fmtNum(r.total)}</td>
+
+        <td data-label="روش">${r.method}</td>
+
+        <td data-label="اقدامات">
+
+            <div class="group">
+
+                <button class="btn secondary" onclick="editPay('${r.id}')">ویرایش</button>
+
+                <button class="btn danger" onclick="delPay('${r.id}')">حذف</button>
+
+            </div>
+
+        </td>
+
+      </tr>`;
+
+    }).join('');
+
+  $('#prBody').innerHTML = rows;
+
+}
+
+async function addPay(){
+
+  const personId=$('#payPerson').value; if(!personId) return alert('پرسنل را انتخاب کنید');
+
+  const base=Number($('#payBase').value||0), deduct=Number($('#payDeduct').value||0), ins=Number($('#payIns').value||0), ot=Number($('#payOT').value||0);
+
+  const total = base - deduct - ins + ot; $('#payTotal').value=total;
+
+  const method=$('#payMethod').value;
+
+  const dateStr = parseJInput($('#payDate'));
+
+  const newRecord = {personId, base, deduct, ins, ot, total, method, dateStr};
+
+  try {
+
+    await addDoc(payrollCol, newRecord);
+
+    $('#payBase').value=''; $('#payDeduct').value='0'; $('#payIns').value='0'; $('#payOT').value='0'; $('#payDate').value=''; $('#payDate').dataset.dateStr='';
+
+  } catch(e) { console.error("Error adding payroll: ", e); alert('خطا در ثبت حقوق'); }
+
+}
+
+async function editPay(id){
+
+  const r=db.payroll.find(x=>x.id===id); if(!r) return;
+
+  const base=Number(prompt('پایه', r.base) ?? r.base);
+
+  const deduct=Number(prompt('کسری', r.deduct) ?? r.deduct);
+
+  const ins=Number(prompt('بیمه', r.ins) ?? r.ins);
+
+  const ot=Number(prompt('اضافه‌کار', r.ot) ?? r.ot);
+
+  const method = prompt('روش پرداخت', r.method) ?? r.method;
+
+  const total = base - deduct - ins + ot;
+
+  try {
+
+    await updateDoc(doc(payrollCol, id), {base,deduct,ins,ot,total,method});
+
+  } catch(e) { console.error("Error updating payroll: ", e); alert('خطا در ویرایش حقوق'); }
+
+}
+
+async function delPay(id){
+
+  if(!await showConfirm('حذف پرداخت؟', 'آیا از حذف این رکورد پرداخت حقوق اطمینان دارید؟')) return;
+
+  try {
+
+    await deleteDoc(doc(payrollCol, id));
+
+  } catch(e) { console.error("Error deleting payroll: ", e); alert('خطا در حذف حقوق'); }
+
+}
+
+$('#prAddPerson').onclick=() => switchModule('personnel');
+
+$('#prAddPay').onclick=()=>$('#payBase').focus();
+
+$('#prSearch').oninput=renderPayroll;
+
+$$('#payBase,#payDeduct,#payIns,#payOT').forEach(el=>{
+
+  el.addEventListener('input', ()=>{
+
+    const base=Number($('#payBase').value||0), deduct=Number($('#payDeduct').value||0), ins=Number($('#payIns').value||0), ot=Number($('#payOT').value||0);
+
+    $('#payTotal').value = base - deduct - ins + ot;
+
+  });
+
+});
+
+$('#paySave').onclick=addPay;
+
+
+
+/* ====== REPORTS ====== */
+
+function computeInventory(){
+
+  const map = new Map(); // pid -> {qty,value, avg}
+
+  for(const r of db.stock){
+
+    const m = map.get(r.pid) || {qty:0, value:0, avg:0};
+
+    if(r.type==='IN'){
+
+      const prevCost = m.avg;
+
+      const prevQty = m.qty;
+
+      const addQty = r.qty;
+
+      const addCost = (r.amount||0)/(addQty||1);
+
+      const newQty = prevQty + addQty;
+
+      const newAvg = newQty>0 ? ((prevQty*prevCost)+(addQty*addCost))/newQty : 0;
+
+      m.qty = newQty;
+
+      m.avg = newAvg;
+
+      m.value = m.qty * m.avg;
+
+    }else{ // OUT
+
+      m.qty -= r.qty;
+
+      if(m.qty<0) m.qty=0;
+
+      m.value = m.qty * m.avg;
+
+    }
+
+    map.set(r.pid, m);
+
+  }
+
+  return map;
+
+}
+
+function runReports(){
+
+  const fromStr = $('#rFrom').dataset.dateStr || "1300/01/01";
+
+  const toStr = $('#rTo').dataset.dateStr || "1500/12/29";
+
+  const catSel = $('#rCat').value;
+
+  const rows = [];
+
+  const inout = {IN:0, OUT:0, AMT:0};
+
+  const paymentSummary = {};
+
+
+
+  for(const r of db.stock){
+
+    if(r.dateStr < fromStr || r.dateStr > toStr) continue;
+
+    const p=productById(r.pid); if(!p) continue;
+
+    if(catSel && catSel!=='(همه)' && p.cat!==catSel) continue;
+
+    rows.push({dateStr:r.dateStr, section:'انبار', desc:`${p.name} (${r.type})`, val:`${fmtNum(r.qty)} ${p.unit} — ${fmtNum(r.amount||0)} تومان`});
+
+    if(r.type==='IN'){ 
+
+        inout.IN += r.qty; 
+
+        inout.AMT += (r.amount||0); 
+
+        if (r.pay) {
+
+            paymentSummary[r.pay] = (paymentSummary[r.pay] || 0) + (r.amount || 0);
+
+        }
+
+    } else { 
+
+        inout.OUT += r.qty; 
+
+    }
+
+  }
+
+  for(const r of db.payroll){
+
+    if(r.dateStr < fromStr || r.dateStr > toStr) continue;
+
+    const pr = personById(r.personId); if(!pr) continue;
+
+    rows.push({dateStr:r.dateStr, section:'حقوق', desc:`${pr.name}`, val:`${fmtNum(r.total)} تومان`});
+
+    if (r.method) {
+
+        paymentSummary[r.method] = (paymentSummary[r.method] || 0) + (r.total || 0);
+
+    }
+
+  }
+
+  rows.sort((a,b)=>a.dateStr.localeCompare(b.dateStr));
+
+  $('#rBody').innerHTML = rows.map(x=>`<tr><td data-label="تاریخ">${jp.humanJ(x.dateStr)}</td><td data-label="بخش">${x.section}</td><td data-label="شرح">${x.desc}</td><td data-label="مقدار/مبلغ">${x.val}</td></tr>`).join('');
+
+
+
+  const inv = computeInventory();
+
+  let stockLines = '';
+
+  let totalValue=0;
+
+  for(const [pid, m] of inv.entries()){
+
+    const p=productById(pid); if(!p) continue;
+
+    if(catSel && catSel!=='(همه)' && p.cat!==catSel) continue;
+
+    stockLines += `<div>• ${p.name}: <b>${fmtNum(m.qty)}</b> ${p.unit} — ارزش: <b>${fmtNum(Math.round(m.value))}</b></div>`;
+
+    totalValue += m.value||0;
+
+  }
+
+  $('#rStock').innerHTML = `<div>ورودی: <b>${fmtNum(inout.IN)}</b> | خروجی: <b>${fmtNum(inout.OUT)}</b> | هزینه خرید: <b>${fmtNum(inout.AMT)}</b></div><div class="hr"></div><div>${stockLines || '—'}</div>`;
+
+  const catAgg = {};
+
+  for(const [pid,m] of inv.entries()){
+
+    const p=productById(pid); if(!p) continue;
+
+    catAgg[p.cat] = (catAgg[p.cat]||0) + (m.value||0);
+
+  }
+
+  $('#rByCat').innerHTML = Object.entries(catAgg).map(([c,v])=>`<div>• ${c}: <b>${fmtNum(Math.round(v))}</b></div>`).join('') || '—';
+
+  
+
+  $('#rByPayment').innerHTML = Object.entries(paymentSummary)
+
+    .map(([method, total]) => `<div>• ${method}: <b>${fmtNum(Math.round(total))}</b></div>`)
+
+    .join('') || '—';
+
+}
+
+$('#rRun').onclick = runReports;
+
+
+
+/* ====== DASHBOARD & CHARTS ====== */
+
+function drawBar(canvasId, labels, values){
+
+  const c=$(canvasId); if(!c) return; const ctx=c.getContext('2d');
+
+  const W=c.width=c.clientWidth*2, H=c.height=c.clientHeight*2; ctx.scale(2,2);
+
+  ctx.clearRect(0,0,c.clientWidth,c.clientHeight);
+
+  const w=c.clientWidth, h=c.clientHeight; const pad=24;
+
+  const max=Math.max(1, ...values);
+
+  const bw=(w - pad*2)/values.length - 8;
+
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--muted');
+
+  ctx.font='12px Vazirmatn';
+
+  ctx.globalAlpha=.6; ctx.fillRect(pad,h-pad, w-pad*2,1); ctx.globalAlpha=1;
+
+  values.forEach((v,i)=>{
+
+    const x=pad + i*(bw+8);
+
+    const bh=(v/max)*(h - pad*2);
+
+    const y=h - pad - bh;
+
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--brand');
+
+    ctx.fillRect(x,y,bw,bh);
+
+    ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--text');
+
+    ctx.fillText(labels[i], x, h-6);
+
+  });
+
+}
+
+function drawAllCharts(){
+
+  const last7Days = jp.lastNDays(7);
+
+  const labels = last7Days.map(d => d.split('/')[2]); // Just the day part
+
+  const vals = last7Days.map(dayStr => {
+
+    return db.stock.filter(r => r.dateStr === dayStr).length;
+
+  });
+
+  drawBar('#chartStock', labels, vals);
+
+
+
+  const inv=computeInventory();
+
+  const byCat={}; for(const [pid,m] of inv.entries()){ const p=productById(pid); if(!p) continue; byCat[p.cat]=(byCat[p.cat]||0)+(m.value||0); }
+
+  const labels2=Object.keys(byCat); const vals2=labels2.map(k=>Math.round(byCat[k]));
+
+  drawBar('#chartCats', labels2, vals2);
+
+
+
+  const last30Days = jp.lastNDays(30);
+
+  const labels3 = last30Days.map(d => d.split('/')[2]);
+
+  const vals3 = last30Days.map(dayStr => {
+
+      return db.payroll.filter(r => r.dateStr === dayStr).reduce((a, b) => a + b.total, 0);
+
+  });
+
+  drawBar('#chartPayroll', labels3, vals3);
+
+
+
+  const totalValue = Object.values(byCat).reduce((a,b)=>a+b,0);
+
+  $('#kpiStockValue').textContent = fmtNum(Math.round(totalValue));
+
+  
+
+  const todayStr = jp.todayStr();
+
+  const currentMonthStr = todayStr.substring(0, 7); // e.g., "1404/05"
+
+  const monthPay = db.payroll.filter(r=>r.dateStr && r.dateStr.startsWith(currentMonthStr)).reduce((a,b)=>a+b.total,0);
+
+  $('#kpiPayrollMonth').textContent = fmtNum(monthPay);
+
+}
+
+
+
+/* ====== GLOBAL EVENT ATTACHMENTS ====== */
+
+window.editProduct=editProduct; window.delProduct=delProduct;
+
+window.editPerson=editPerson; window.delPerson=delPerson;
+
+window.editStock=editStock; window.delStock=delStock;
+
+window.editPay=editPay; window.delPay=delPay;
+
+
+
+/* ====== MAIN UPDATE & INIT ====== */
+
+function updateAll(){
+
+  renderProducts();
+
+  renderPersonnel();
+
+  renderStock();
+
+  renderPayroll();
+
+  runReports();
+
+  if ($('#dashboard').classList.contains('active')) {
+
+    drawAllCharts();
+
+  }
+
+}
+
+
+
+async function main() {
+
+    // 1. Initialize Firebase
+
+    const app = initializeApp(firebaseConfig);
+
+    firestore = getFirestore(app);
+
+    auth = getAuth(app);
+
+    setLogLevel('debug');
+
+
+
+    // 2. Authenticate the user
+
+    onAuthStateChanged(auth, user => {
+
+        if (user) {
+
+            userId = user.uid;
+
+            $('#authStatus').textContent = `آنلاین`;
+
+            $('#authStatus').style.color = 'var(--accent)';
+
+            
+
+            const basePath = `artifacts/${appId}/users/${userId}`;
+
+            productsCol = collection(firestore, `${basePath}/products`);
+
+            stockCol = collection(firestore, `${basePath}/stock`);
+
+            personsCol = collection(firestore, `${basePath}/persons`);
+
+            payrollCol = collection(firestore, `${basePath}/payroll`);
+
+
+
+            onSnapshot(productsCol, (snapshot) => {
+
+                db.products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                updateAll();
+
+            });
+
+            onSnapshot(stockCol, (snapshot) => {
+
+                db.stock = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                updateAll();
+
+            });
+
+            onSnapshot(personsCol, (snapshot) => {
+
+                db.persons = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                updateAll();
+
+            });
+
+            onSnapshot(payrollCol, (snapshot) => {
+
+                db.payroll = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                updateAll();
+
+            });
+
+
+
+        } else {
+
+            $('#authStatus').textContent = 'آفلاین';
+
+            $('#authStatus').style.color = 'var(--danger)';
+
+        }
+
+    });
+
+
+
+    try {
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+
+            await signInWithCustomToken(auth, __initial_auth_token);
+
+        } else {
+
+            await signInAnonymously(auth);
+
+        }
+
+    } catch (error) {
+
+        console.error("Authentication failed:", error);
+
+        $('#authStatus').textContent = 'خطای اتصال';
+
+        $('#authStatus').style.color = 'var(--danger)';
+
+    }
+
+    updateAll();
+
+}
+
+
+
+/* ====== BULK IMPORT SCRIPTS ====== */
+
+async function bulkImportProducts() {
+
+    const btn = $('#bulkImportBtn');
+
+    btn.disabled = true;
+
+    btn.textContent = 'در حال بارگذاری کالاها...';
+
+
+
+    const productsToImport = [
+
+        { name: 'آب دسانی ۱/۵ لیتری', unit: 'بسته', cat: 'نوشیدنی' }, { name: 'آب معدنی 500 cc دماوند', unit: 'عدد', cat: 'نوشیدنی' },
+
+        { name: 'آب معدنی بزرگ', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'آب معدنی تلنت 500', unit: 'عدد', cat: 'نوشیدنی' },
+
+        { name: 'آب معدنی کوچک سوپرایز', unit: 'عدد', cat: 'نوشیدنی' }, { name: 'آب کریستال ۱ لیتری', unit: 'عدد', cat: 'نوشیدنی' },
+
+        { name: 'آبلیمو', unit: 'لیتر', cat: 'مواد اولیه' }, { name: 'آبلیمو ۱/۵ لیتری', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'آرد', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'آرد نول', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'ادویه', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'اسپاگتی', unit: 'بسته', cat: 'مواد اولیه' },
+
+        { name: 'اسپری خوشبو کننده هوا', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'اسید', unit: 'لیتر', cat: 'یکبار مصرف' },
+
+        { name: 'بال مرغ', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'بال و کتف', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'بیبی کورن', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'بیکن', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'تاید دستی', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'تخم مرغ', unit: 'کارتن', cat: 'مواد اولیه' },
+
+        { name: 'تعمیر پنکه دیواری', unit: 'عدد', cat: 'جاری' }, { name: 'تعمیر کامل برد با اجرت باز و نصب', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'جعبع پیتزا کوچک', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'جوانه', unit: 'عدد', cat: 'تره بار' },
+
+        { name: 'حبوبات', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'خامه', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'خرید پنکه دو منظوره', unit: 'عدد', cat: 'جاری' }, { name: 'خمیر مایع', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'خیار', unit: 'گرم', cat: 'تره بار' }, { name: 'خیار محلی', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'خیارشور', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'خیارشور حلب ممتاز سید اکبر', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'دستمال توالت ۲ قلو', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'دستمال حوله ای', unit: 'عدد', cat: 'یکبار مصرف' },
+
+        { name: 'دستمال کاغذی بیتا', unit: 'بسته', cat: 'یکبار مصرف' }, { name: 'دستکش شیک نایلونی', unit: 'بسته', cat: 'یکبار مصرف' },
+
+        { name: 'دستکش ظرفشویی', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'دستکش لاتکس آبی', unit: 'بسته', cat: 'یکبار مصرف' },
+
+        { name: 'دستکش لاتکس مشکی', unit: 'بسته', cat: 'یکبار مصرف' }, { name: 'دل و جگر', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'دل و جگر گوساله', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'دلال ماست', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'دلمه رنگی', unit: 'گرم', cat: 'تره بار' }, { name: 'دماغه', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'دنبه', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'دیپ چدار مایع کالین', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'ذرت', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'راسته نر و ران گوسفندی', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'راسته گاوی', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'ران شنسل', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'ران مرغ', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'رب گوجه فرنگی', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'رست بیف', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'رنگ خوراکی', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'رنگ زعفران', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'روغن حلب', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'روغن زیتون', unit: 'لیتر', cat: 'مواد اولیه' }, { name: 'روغن سرخ کردنی ۱۶ کیلویی', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'روغن غنچه', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'روغن غنچه ۲۷۰۰', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'روغن کانولا ۱۸۰۰ گرمی', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'زبان گوساله', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'زیتون سیاه اسلایسی', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'زیتون پرورده', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'سبزی', unit: 'دست', cat: 'تره بار' }, { name: 'سرپیچ سرامیک', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'سرکه', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'سرکه بالزامیک', unit: 'میلی لیتر', cat: 'مواد اولیه' },
+
+        { name: 'سرکه سفید', unit: 'لیتر', cat: 'مواد اولیه' }, { name: 'سرکه سیب', unit: 'میلی لیتر', cat: 'مواد اولیه' },
+
+        { name: 'سس فرانسه', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'سس مایونز', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'سس کچاپ', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'سس گلوریا سبز', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'سس گلوریا قرمز', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'سویا', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'سیب زمینی', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'سیب زمینی مسترجان', unit: 'بسته', cat: 'مواد اولیه' },
+
+        { name: 'سیب زمینی نیمه آماده', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'سیم و اسکاج', unit: 'عدد', cat: 'یکبار مصرف' },
+
+        { name: 'سیمان', unit: 'پاکت', cat: 'جاری' }, { name: 'سینگل ۲۴ پیتزا', unit: 'بسته', cat: 'یکبار مصرف' },
+
+        { name: 'شارژ دستگاه کارتخوان', unit: 'عدد', cat: 'جاری' }, { name: 'شنسل مرغ', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'شکر', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'شیر', unit: 'لیتر', cat: 'مواد اولیه' },
+
+        { name: 'شیشه شوی', unit: 'لیتر', cat: 'یکبار مصرف' }, { name: 'ظرف سس', unit: 'عدد', cat: 'یکبار مصرف' },
+
+        { name: 'عصاره الیت', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'عصاره رنگ خوراکی', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'عصاره زعفران', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'فرنج سس خردل', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'فیله', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'فیله مرغ', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'فیله استیک', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'قارچ', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'قفل کتابی', unit: 'عدد', cat: 'جاری' }, { name: 'قوطی 330 cc دوغ خوشگوار', unit: 'بسته', cat: 'نوشیدنی' },
+
+        { name: 'قوطی 330 cc سپرایت', unit: 'بسته', cat: 'نوشیدنی' }, { name: 'قوطی 330 cc فانتا پرتغالی', unit: 'بسته', cat: 'نوشیدنی' },
+
+        { name: 'قوطی 330 cc هی دی ساده', unit: 'بسته', cat: 'نوشیدنی' }, { name: 'قوطی 330 cc هی دی لیمویی', unit: 'بسته', cat: 'نوشیدنی' },
+
+        { name: 'قوطی 330 cc کوکاکولا', unit: 'بسته', cat: 'نوشیدنی' }, { name: 'قوطی 330 cc کوکاکولا زیرو', unit: 'بسته', cat: 'نوشیدنی' },
+
+        { name: 'قیف', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'لوبیا سبز', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'لوله کشی فاضلاب', unit: 'عدد', cat: 'جاری' }, { name: 'لیموترش', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'ماست چکیده', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'ماسه شسته', unit: 'پاکت', cat: 'جاری' },
+
+        { name: 'ماسوره', unit: 'عدد', cat: 'یکبار مصرف' }, { name: 'ماکارونی', unit: 'بسته', cat: 'مواد اولیه' },
+
+        { name: 'مایع ظرفشویی', unit: 'لیتر', cat: 'یکبار مصرف' }, { name: 'مایه کوبیده', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'مغز ران مرغ', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'مغز ران گوساله', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'میگو', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'نان بربری', unit: 'عدد', cat: 'مواد اولیه' },
+
+        { name: 'نان برگر', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'نان تست', unit: 'بسته', cat: 'مواد اولیه' },
+
+        { name: 'نان لواش', unit: 'بسته', cat: 'مواد اولیه' }, { name: 'نان مک همبرگر', unit: 'کارتن', cat: 'مواد اولیه' },
+
+        { name: 'نایلون سفید', unit: 'گرم', cat: 'یکبار مصرف' }, { name: 'نمک', unit: 'بسته', cat: 'مواد اولیه' },
+
+        { name: 'هویج', unit: 'گرم', cat: 'تره بار' }, { name: 'پت 500 cc آب دسانی', unit: 'بسته', cat: 'نوشیدنی' },
+
+        { name: 'پرتغال تامسون', unit: 'گرم', cat: 'تره بار' }, { name: 'پلیکا-تعمیرات', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'پنه', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'پنیر', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'پنیر موزارلا', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'پنیر پارمسان', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'پنیر پیتزا', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'پنیر چدار', unit: 'کارتن', cat: 'مواد اولیه' },
+
+        { name: 'پنیر گودا', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'پودر سوخاری', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'پپرونی', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'پیاز سفید', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'پیاز قرمز', unit: 'گرم', cat: 'تره بار' }, { name: 'پیش بند', unit: 'عدد', cat: 'یکبار مصرف' },
+
+        { name: 'چای', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'چرخ کرده', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'چرخی برگر', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'چنجه', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'چیپس خلال', unit: 'بسته', cat: 'مواد اولیه' }, { name: 'ژامبون', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'ژامبون گوشت ۹۰٪', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'کالباس مرغ ۶٪', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'کاهو سفید', unit: 'گرم', cat: 'تره بار' }, { name: 'کاهو فرانسوی', unit: 'عدد', cat: 'تره بار' },
+
+        { name: 'کاهو قرمز', unit: 'گرم', cat: 'تره بار' }, { name: 'کاهو پیچ', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'کدو سبز', unit: 'گرم', cat: 'تره بار' }, { name: 'کرایه حمل', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'کرفس', unit: 'گرم', cat: 'تره بار' }, { name: 'کره', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'کلم بروکلی', unit: 'گرم', cat: 'تره بار' }, { name: 'کلم سفید', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'کلم قرمز', unit: 'گرم', cat: 'تره بار' }, { name: 'کوبیده', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'کوکتل', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'کوکتل مرغ', unit: 'گرم', cat: 'مواد اولیه' },
+
+        { name: 'کوکتل گوشت', unit: 'گرم', cat: 'مواد اولیه' }, { name: 'کیسه زباله آبی', unit: 'بسته', cat: 'یکبار مصرف' },
+
+        { name: 'کیسه زباله مشکی', unit: 'بسته', cat: 'یکبار مصرف' }, { name: 'کیسه فریز رولی', unit: 'بسته', cat: 'یکبار مصرف' },
+
+        { name: 'کیسه فریزر چسبی', unit: 'بسته', cat: 'یکبار مصرف' }, { name: 'کیک سفارشی خامه ای با کرایه', unit: 'عدد', cat: 'جاری' },
+
+        { name: 'گل کلم', unit: 'گرم', cat: 'تره بار' }, { name: 'گوجه', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'گوجه زیتونی', unit: 'گرم', cat: 'تره بار' }, { name: 'گوجه گیلاسی', unit: 'گرم', cat: 'تره بار' },
+
+        { name: 'یخ 100 گرمی', unit: 'عدد', cat: 'مواد اولیه' }, { name: 'یخ بسته بندی بزرگ', unit: 'عدد', cat: 'مواد اولیه' }
+
+    ];
+
+
+
+    let addedCount = 0;
+
+    for (const product of productsToImport) {
+
+        const exists = db.products.some(p => p.name.trim() === product.name.trim());
+
+        if (!exists) {
+
+            try {
+
+                await addDoc(productsCol, product);
+
+                addedCount++;
+
+            } catch (e) {
+
+                console.error("Error importing product:", product.name, e);
+
+            }
+
+        }
+
+    }
+
+    
+
+    alert(`${addedCount} کالای جدید با موفقیت اضافه شد.`);
+
+    btn.textContent = 'بارگذاری کالاها انجام شد';
+
+    btn.style.backgroundColor = 'var(--accent)';
+
+}
+
+$('#bulkImportBtn').onclick = bulkImportProducts;
+
+
+
+
+
+async function bulkImportStock() {
+
+    const btn = $('#bulkImportStockBtn');
+
+    btn.disabled = true;
+
+    btn.textContent = 'در حال بارگذاری سوابق...';
+
+
+
+    const stockDataText = `تاریخ: 1404/05/17 | اسم کالا: شنسل مرغ | مقدار/تعداد: 16700 | قیمت کل به تومان: 3851000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: بال و کتف | مقدار/تعداد: 6590 | قیمت کل به تومان: 1219100 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: فیله  مرغ | مقدار/تعداد: 17130 | قیمت کل به تومان: 4539500 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: شنسل مرغ | مقدار/تعداد: 9080 | قیمت کل به تومان: 2088400 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: نان مک همبرگر | مقدار/تعداد: 1 | قیمت کل به تومان: 480000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: نان تست | مقدار/تعداد: 2 | قیمت کل به تومان: 154000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: تعمیر کامل برد با اجرت باز و نصب | مقدار/تعداد: 1 | قیمت کل به تومان: 4500000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: مغز ران گوساله | مقدار/تعداد: 10160 | قیمت کل به تومان: 5791000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: چنجه | مقدار/تعداد: 4400 | قیمت کل به تومان: 3080000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/12 | اسم کالا: کوبیده | مقدار/تعداد: 5005 | قیمت کل به تومان: 2352350 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/17 | اسم کالا: کوبیده | مقدار/تعداد: 6015 | قیمت کل به تومان: 2827050 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: کوبیده | مقدار/تعداد: 8010 | قیمت کل به تومان: 3764000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: قارچ | مقدار/تعداد: 10000 | قیمت کل به تومان: 2000000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: تخم مرغ | مقدار/تعداد: 1 | قیمت کل به تومان: 680000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: پت 500 cc آب دسانی | مقدار/تعداد: 36 | قیمت کل به تومان: 2234533 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: آب دسانی  ۱/۵ لیتری | مقدار/تعداد: 9 | قیمت کل به تومان: 465519 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: قوطی 330 cc کوکاکولا | مقدار/تعداد: 5 | قیمت کل به تومان: 2751432 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: قوطی 330 cc سپرایت | مقدار/تعداد: 3 | قیمت کل به تومان: 2751432 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/15 | اسم کالا: قوطی 330 cc دوغ خوشگوار | مقدار/تعداد: 3 | قیمت کل به تومان: 1707138 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: پنیر پیتزا | مقدار/تعداد: 12000 | قیمت کل به تومان: 3720000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/09 | اسم کالا: پپرونی | مقدار/تعداد: 1860 | قیمت کل به تومان: 850777 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/08 | اسم کالا: اسید | مقدار/تعداد: 4 | قیمت کل به تومان: 135000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: شیشه شوی | مقدار/تعداد: 10 | قیمت کل به تومان: 700000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: مایع ظرفشویی | مقدار/تعداد: 10 | قیمت کل به تومان: 70000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: پودر سوخاری | مقدار/تعداد: 5000 | قیمت کل به تومان: 575000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: کوبیده | مقدار/تعداد: 7000 | قیمت کل به تومان: 3289999 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: پت 500 cc آب دسانی | مقدار/تعداد: 27 | قیمت کل به تومان: 1675899 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: آب دسانی  ۱/۵ لیتری | مقدار/تعداد: 9 | قیمت کل به تومان: 465519 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: قوطی 330 cc کوکاکولا | مقدار/تعداد: 7 | قیمت کل به تومان: 4585720 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: قوطی 330 cc فانتا پرتغالی | مقدار/تعداد: 1 | قیمت کل به تومان: 917144 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: قوطی 330 cc هی دی ساده | مقدار/تعداد: 2 | قیمت کل به تومان: 2138569 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: قوطی 330 cc هی دی لیمویی | مقدار/تعداد: 1 | قیمت کل به تومان: 0 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: شنسل مرغ | مقدار/تعداد: 5660 | قیمت کل به تومان: 1305200 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: فیله  مرغ | مقدار/تعداد: 6420 | قیمت کل به تومان: 1699200 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/06 | اسم کالا: فیله  مرغ | مقدار/تعداد: 5440 | قیمت کل به تومان: 1414400 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/07 | اسم کالا: آرد نول | مقدار/تعداد: 40000 | قیمت کل به تومان: 1700000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/07 | اسم کالا: شکر | مقدار/تعداد: 3000 | قیمت کل به تومان: 195000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/07 | اسم کالا: کره | مقدار/تعداد: 10000 | قیمت کل به تومان: 1500000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/08 | اسم کالا: قارچ | مقدار/تعداد: 7800 | قیمت کل به تومان: 1480000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/07 | اسم کالا: کوبیده | مقدار/تعداد: 5010 | قیمت کل به تومان: 2354700 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/10 | اسم کالا: دلمه رنگی | مقدار/تعداد: 370 | قیمت کل به تومان: 91760 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: کاهو فرانسوی | مقدار/تعداد: 1 | قیمت کل به تومان: 65000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: پیاز قرمز | مقدار/تعداد: 1590 | قیمت کل به تومان: 78155 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: خیار محلی | مقدار/تعداد: 1190 | قیمت کل به تومان: 113050 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: قارچ | مقدار/تعداد: 790 | قیمت کل به تومان: 182850 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: لیموترش | مقدار/تعداد: 800 | قیمت کل به تومان: 124775 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/10 | اسم کالا: کاهو پیچ | مقدار/تعداد: 1790 | قیمت کل به تومان: 122060 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: نان مک همبرگر | مقدار/تعداد: 1 | قیمت کل به تومان: 480000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: نان تست | مقدار/تعداد: 2 | قیمت کل به تومان: 154000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: پت 500 cc آب دسانی | مقدار/تعداد: 12 | قیمت کل به تومان: 744844 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: آب دسانی  ۱/۵ لیتری | مقدار/تعداد: 3 | قیمت کل به تومان: 155173 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc کوکاکولا | مقدار/تعداد: 4 | قیمت کل به تومان: 2751432 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc سپرایت | مقدار/تعداد: 4 | قیمت کل به تومان: 2751432 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc هی دی لیمویی | مقدار/تعداد: 4 | قیمت کل به تومان: 4277138 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc دوغ خوشگوار | مقدار/تعداد: 3 | قیمت کل به تومان: 1707138 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc هی دی ساده | مقدار/تعداد: 2 | قیمت کل به تومان: 0 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc کوکاکولا زیرو | مقدار/تعداد: 3 | قیمت کل به تومان: 2751432 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: قوطی 330 cc فانتا پرتغالی | مقدار/تعداد: 1 | قیمت کل به تومان: 0 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/07 | اسم کالا: قارچ | مقدار/تعداد: 1730 | قیمت کل به تومان: 384836 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: بال و کتف | مقدار/تعداد: 6460 | قیمت کل به تومان: 1195100 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: فیله  مرغ | مقدار/تعداد: 10000 | قیمت کل به تومان: 2600000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: لیموترش | مقدار/تعداد: 1320 | قیمت کل به تومان: 171600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: خیار محلی | مقدار/تعداد: 380 | قیمت کل به تومان: 43700 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: دلمه رنگی | مقدار/تعداد: 350 | قیمت کل به تومان: 15750 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: کدو سبز | مقدار/تعداد: 840 | قیمت کل به تومان: 29400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: پیاز سفید | مقدار/تعداد: 9700 | قیمت کل به تومان: 242500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: کاهو پیچ | مقدار/تعداد: 14200 | قیمت کل به تومان: 624800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: قارچ | مقدار/تعداد: 13820 | قیمت کل به تومان: 276400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: سبزی | مقدار/تعداد: 12 | قیمت کل به تومان: 60000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: گل کلم | مقدار/تعداد: 1490 | قیمت کل به تومان: 96850 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: جوانه | مقدار/تعداد: 1 | قیمت کل به تومان: 42000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: ران شنسل | مقدار/تعداد: 3300 | قیمت کل به تومان: 76090 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: پنیر پیتزا | مقدار/تعداد: 30000 | قیمت کل به تومان: 7410000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: سیب زمینی نیمه آماده | مقدار/تعداد: 40000 | قیمت کل به تومان: 7119999 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/02 | اسم کالا: تخم مرغ | مقدار/تعداد: 1 | قیمت کل به تومان: 510000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/16 | اسم کالا: کاهو پیچ | مقدار/تعداد: 6340 | قیمت کل به تومان: 348700 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کلم قرمز | مقدار/تعداد: 15020 | قیمت کل به تومان: 300400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: گوجه | مقدار/تعداد: 10880 | قیمت کل به تومان: 272000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: هویج | مقدار/تعداد: 3850 | قیمت کل به تومان: 96450 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: دلمه رنگی | مقدار/تعداد: 720 | قیمت کل به تومان: 36000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کدو سبز | مقدار/تعداد: 1240 | قیمت کل به تومان: 34720 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: خیار | مقدار/تعداد: 1060 | قیمت کل به تومان: 42400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کاهو پیچ | مقدار/تعداد: 12280 | قیمت کل به تومان: 528040 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: لیموترش | مقدار/تعداد: 1740 | قیمت کل به تومان: 226600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کلم قرمز | مقدار/تعداد: 3260 | قیمت کل به تومان: 124070 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کلم قرمز | مقدار/تعداد: 3160 | قیمت کل به تومان: 120270 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کلم بروکلی | مقدار/تعداد: 490 | قیمت کل به تومان: 58800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 770 | قیمت کل به تومان: 238700 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کاهو فرانسوی | مقدار/تعداد: 1 | قیمت کل به تومان: 70000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: یخ بسته بندی بزرگ | مقدار/تعداد: 3 | قیمت کل به تومان: 195000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: یخ بسته بندی بزرگ | مقدار/تعداد: 3 | قیمت کل به تومان: 195000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: قارچ | مقدار/تعداد: 3170 | قیمت کل به تومان: 519119 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: ماست چکیده | مقدار/تعداد: 5000 | قیمت کل به تومان: 510000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: کاهو پیچ | مقدار/تعداد: 7520 | قیمت کل به تومان: 338400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 1280 | قیمت کل به تومان: 512000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: قارچ | مقدار/تعداد: 1190 | قیمت کل به تومان: 233025 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/02 | اسم کالا: سبزی | مقدار/تعداد: 11 | قیمت کل به تومان: 60000 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/01 | اسم کالا: مغز ران گوساله | مقدار/تعداد: 6000 | قیمت کل به تومان: 3420000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: زبان گوساله | مقدار/تعداد: 3560 | قیمت کل به تومان: 2029000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/13 | اسم کالا: زبان گوساله | مقدار/تعداد: 5720 | قیمت کل به تومان: 3260000 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/15 | اسم کالا: ماست چکیده | مقدار/تعداد: 5000 | قیمت کل به تومان: 510000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: ماکارونی | مقدار/تعداد: 5 | قیمت کل به تومان: 197500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: سس کچاپ | مقدار/تعداد: 7000 | قیمت کل به تومان: 445000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: سس گلوریا قرمز | مقدار/تعداد: 2 | قیمت کل به تومان: 233300 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: سس گلوریا سبز | مقدار/تعداد: 1 | قیمت کل به تومان: 116500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: چیپس خلال | مقدار/تعداد: 4 | قیمت کل به تومان: 152000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: زیتون پرورده | مقدار/تعداد: 2000 | قیمت کل به تومان: 420000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: روغن غنچه ۲۷۰۰ | مقدار/تعداد: 1 | قیمت کل به تومان: 245000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: آبلیمو ۱/۵ لیتری | مقدار/تعداد: 6 | قیمت کل به تومان: 330000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: ژامبون گوشت ۹۰٪ | مقدار/تعداد: 1265 | قیمت کل به تومان: 404800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: کالباس مرغ ۶٪ | مقدار/تعداد: 1080 | قیمت کل به تومان: 253800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 3670 | قیمت کل به تومان: 110100 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: کاهو پیچ | مقدار/تعداد: 4610 | قیمت کل به تومان: 273557 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: هویج | مقدار/تعداد: 500 | قیمت کل به تومان: 20470 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 540 | قیمت کل به تومان: 32292 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: خیار محلی | مقدار/تعداد: 975 | قیمت کل به تومان: 61893 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: دلمه رنگی | مقدار/تعداد: 395 | قیمت کل به تومان: 17080 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 405 | قیمت کل به تومان: 83835 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 415 | قیمت کل به تومان: 85905 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/15 | اسم کالا: کاهو فرانسوی | مقدار/تعداد: 1 | قیمت کل به تومان: 78200 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: پرتغال تامسون | مقدار/تعداد: 1070 | قیمت کل به تومان: 55619 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: کاهو پیچ | مقدار/تعداد: 4425 | قیمت کل به تومان: 240195 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 935 | قیمت کل به تومان: 55913 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: دلمه رنگی | مقدار/تعداد: 465 | قیمت کل به تومان: 74865 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: کلم بروکلی | مقدار/تعداد: 890 | قیمت کل به تومان: 72873 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: ماست چکیده | مقدار/تعداد: 5000 | قیمت کل به تومان: 510000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: زیتون پرورده | مقدار/تعداد: 3000 | قیمت کل به تومان: 630000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: سس فرانسه | مقدار/تعداد: 3500 | قیمت کل به تومان: 380000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: سس کچاپ | مقدار/تعداد: 7000 | قیمت کل به تومان: 445000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: چیپس خلال | مقدار/تعداد: 2 | قیمت کل به تومان: 73000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: ماکارونی | مقدار/تعداد: 3 | قیمت کل به تومان: 88500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: سویا | مقدار/تعداد: 500 | قیمت کل به تومان: 49600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: ذرت | مقدار/تعداد: 500 | قیمت کل به تومان: 85000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: بیبی کورن | مقدار/تعداد: 460 | قیمت کل به تومان: 205000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: کیسه فریز رولی | مقدار/تعداد: 2 | قیمت کل به تومان: 130000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/03 | اسم کالا: خیار محلی | مقدار/تعداد: 990 | قیمت کل به تومان: 64350 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/03 | اسم کالا: قارچ | مقدار/تعداد: 1065 | قیمت کل به تومان: 110000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/03 | اسم کالا: پیاز سفید | مقدار/تعداد: 4880 | قیمت کل به تومان: 131760 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/03 | اسم کالا: آب معدنی تلنت 500 | مقدار/تعداد: 36 | قیمت کل به تومان: 282600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/12 | اسم کالا: تعمیر پنکه دیواری | مقدار/تعداد: 1 | قیمت کل به تومان: 300000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/13 | اسم کالا: کوکتل مرغ | مقدار/تعداد: 1310 | قیمت کل به تومان: 376200 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: پنه | مقدار/تعداد: 2500 | قیمت کل به تومان: 197500 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: بیبی کورن | مقدار/تعداد: 460 | قیمت کل به تومان: 205000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: زیتون پرورده | مقدار/تعداد: 1000 | قیمت کل به تومان: 210000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: سس مایونز | مقدار/تعداد: 3500 | قیمت کل به تومان: 455000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: سس فرانسه | مقدار/تعداد: 3500 | قیمت کل به تومان: 380000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: سس کچاپ | مقدار/تعداد: 7000 | قیمت کل به تومان: 445000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: زیتون سیاه اسلایسی | مقدار/تعداد: 3750 | قیمت کل به تومان: 570000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: رب گوجه فرنگی | مقدار/تعداد: 1600 | قیمت کل به تومان: 151000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: سرکه بالزامیک | مقدار/تعداد: 500 | قیمت کل به تومان: 220000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: سرکه سیب | مقدار/تعداد: 500 | قیمت کل به تومان: 63500 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/13 | اسم کالا: کاهو پیچ | مقدار/تعداد: 3230 | قیمت کل به تومان: 176650 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/13 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 600 | قیمت کل به تومان: 39000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/13 | اسم کالا: خرید پنکه دو منظوره | مقدار/تعداد: 2 | قیمت کل به تومان: 6400000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/08 | اسم کالا: سرکه سیب | مقدار/تعداد: 500 | قیمت کل به تومان: 635000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: دلال ماست | مقدار/تعداد: 1 | قیمت کل به تومان: 120000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: کوکتل گوشت | مقدار/تعداد: 1360 | قیمت کل به تومان: 442000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: پت 500 cc آب دسانی | مقدار/تعداد: 2 | قیمت کل به تومان: 204000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: پپرونی | مقدار/تعداد: 850 | قیمت کل به تومان: 295830 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/08 | اسم کالا: زیتون سیاه اسلایسی | مقدار/تعداد: 3750 | قیمت کل به تومان: 570000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/09 | اسم کالا: سیب زمینی نیمه آماده | مقدار/تعداد: 30000 | قیمت کل به تومان: 5340000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/09 | اسم کالا: پنیر پیتزا | مقدار/تعداد: 10000 | قیمت کل به تومان: 2470000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: کوبیده | مقدار/تعداد: 8000 | قیمت کل به تومان: 3760000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/03 | اسم کالا: کوبیده | مقدار/تعداد: 6020 | قیمت کل به تومان: 2829400 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/02 | اسم کالا: چنجه | مقدار/تعداد: 3920 | قیمت کل به تومان: 2940000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/04 | اسم کالا: سینگل ۲۴ پیتزا | مقدار/تعداد: 1 | قیمت کل به تومان: 375000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/04 | اسم کالا: دستمال کاغذی بیتا | مقدار/تعداد: 10 | قیمت کل به تومان: 3150000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/04 | اسم کالا: دستمال توالت ۲ قلو | مقدار/تعداد: 6 | قیمت کل به تومان: 282000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/04 | اسم کالا: نایلون سفید | مقدار/تعداد: 1730 | قیمت کل به تومان: 190000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: فیله  مرغ | مقدار/تعداد: 12002 | قیمت کل به تومان: 2885000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/02 | اسم کالا: شنسل مرغ | مقدار/تعداد: 7270 | قیمت کل به تومان: 1684900 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/01 | اسم کالا: سرکه | مقدار/تعداد: 6 | قیمت کل به تومان: 30000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: مایع ظرفشویی | مقدار/تعداد: 10 | قیمت کل به تومان: 650000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: تاید دستی | مقدار/تعداد: 2 | قیمت کل به تومان: 70000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: آبلیمو | مقدار/تعداد: 2 | قیمت کل به تومان: 160000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/01 | اسم کالا: روغن غنچه ۲۷۰۰ | مقدار/تعداد: 2 | قیمت کل به تومان: 490000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: ماست چکیده | مقدار/تعداد: 2000 | قیمت کل به تومان: 198000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: دلال ماست | مقدار/تعداد: 2 | قیمت کل به تومان: 160000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: خامه | مقدار/تعداد: 1000 | قیمت کل به تومان: 258000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: رب گوجه فرنگی | مقدار/تعداد: 1600 | قیمت کل به تومان: 154000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: سرکه سیب | مقدار/تعداد: 500 | قیمت کل به تومان: 63500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: ماکارونی | مقدار/تعداد: 3 | قیمت کل به تومان: 88500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: زیتون پرورده | مقدار/تعداد: 2000 | قیمت کل به تومان: 420000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: چیپس خلال | مقدار/تعداد: 3 | قیمت کل به تومان: 109500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: چای | مقدار/تعداد: 800 | قیمت کل به تومان: 710000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: دلال ماست | مقدار/تعداد: 1 | قیمت کل به تومان: 120000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کوکتل مرغ | مقدار/تعداد: 1310 | قیمت کل به تومان: 340600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: بیکن | مقدار/تعداد: 1535 | قیمت کل به تومان: 623210 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: دلمه رنگی | مقدار/تعداد: 635 | قیمت کل به تومان: 102235 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: پیاز قرمز | مقدار/تعداد: 2080 | قیمت کل به تومان: 99507 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کرفس | مقدار/تعداد: 1035 | قیمت کل به تومان: 50715 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: لوبیا سبز | مقدار/تعداد: 235 | قیمت کل به تومان: 12925 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: گل کلم | مقدار/تعداد: 1710 | قیمت کل به تومان: 102258 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کلم بروکلی | مقدار/تعداد: 1030 | قیمت کل به تومان: 84336 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کاهو فرانسوی | مقدار/تعداد: 1 | قیمت کل به تومان: 55000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کلم قرمز | مقدار/تعداد: 9700 | قیمت کل به تومان: 242500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: هویج | مقدار/تعداد: 4360 | قیمت کل به تومان: 117720 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: لیموترش | مقدار/تعداد: 2190 | قیمت کل به تومان: 262800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: دلمه رنگی | مقدار/تعداد: 610 | قیمت کل به تومان: 33550 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کدو سبز | مقدار/تعداد: 780 | قیمت کل به تومان: 31200 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: خیار | مقدار/تعداد: 1250 | قیمت کل به تومان: 37500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: پیاز قرمز | مقدار/تعداد: 6230 | قیمت کل به تومان: 155750 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: کاهو پیچ | مقدار/تعداد: 11960 | قیمت کل به تومان: 382720 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/01 | اسم کالا: گوجه | مقدار/تعداد: 14920 | قیمت کل به تومان: 358080 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: لوبیا سبز | مقدار/تعداد: 300 | قیمت کل به تومان: 18000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: دلمه رنگی | مقدار/تعداد: 560 | قیمت کل به تومان: 30800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: سیب زمینی | مقدار/تعداد: 3750 | قیمت کل به تومان: 112500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: پیاز سفید | مقدار/تعداد: 3740 | قیمت کل به تومان: 112200 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: کاهو پیچ | مقدار/تعداد: 3590 | قیمت کل به تومان: 150780 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: گوجه | مقدار/تعداد: 13780 | قیمت کل به تومان: 330720 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: آب معدنی 500 cc دماوند | مقدار/تعداد: 24 | قیمت کل به تومان: 189600 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/05 | اسم کالا: خامه | مقدار/تعداد: 12000 | قیمت کل به تومان: 3040713 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/05 | اسم کالا: روغن سرخ کردنی ۱۶ کیلویی | مقدار/تعداد: 32000 | قیمت کل به تومان: 2030000 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/05 | اسم کالا: شیر | مقدار/تعداد: 20 | قیمت کل به تومان: 1345454 | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/03 | اسم کالا: کاهو پیچ | مقدار/تعداد: 2300 | قیمت کل به تومان: 87400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: سبزی | مقدار/تعداد: 7 | قیمت کل به تومان: 40000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: روغن زیتون | مقدار/تعداد: 3000 | قیمت کل به تومان: 380000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/17 | اسم کالا: یخ بسته بندی بزرگ | مقدار/تعداد: 4 | قیمت کل به تومان: 260000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/17 | اسم کالا: یخ 100 گرمی | مقدار/تعداد: 5 | قیمت کل به تومان: 37000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/17 | اسم کالا: روغن کانولا ۱۸۰۰ گرمی | مقدار/تعداد: 3 | قیمت کل به تومان: 633000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/17 | اسم کالا: کاهو پیچ | مقدار/تعداد: 2760 | قیمت کل به تومان: 151800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/17 | اسم کالا: کلم سفید | مقدار/تعداد: 1930 | قیمت کل به تومان: 45615 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: پلیکا-تعمیرات | مقدار/تعداد: 4 | قیمت کل به تومان: 234880 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/11 | اسم کالا: سیمان | مقدار/تعداد: 1 | قیمت کل به تومان: 190000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/11 | اسم کالا: خرید پنکه دو منظوره | مقدار/تعداد: 2 | قیمت کل به تومان: 6400000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/05 | اسم کالا: کاهو پیچ | مقدار/تعداد: 2040 | قیمت کل به تومان: 91800 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: ماسه شسته | مقدار/تعداد: 4 | قیمت کل به تومان: 560000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: سیمان | مقدار/تعداد: 1 | قیمت کل به تومان: 200000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/04 | اسم کالا: کرایه حمل | مقدار/تعداد: 1 | قیمت کل به تومان: 300000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/19 | اسم کالا: کاهو پیچ | مقدار/تعداد: 4300 | قیمت کل به تومان: 212850 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/19 | اسم کالا: گوجه گیلاسی | مقدار/تعداد: 3190 | قیمت کل به تومان: 95700 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/19 | اسم کالا: قارچ | مقدار/تعداد: 800 | قیمت کل به تومان: 230000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/19 | اسم کالا: سبزی | مقدار/تعداد: 12 | قیمت کل به تومان: 60000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/16 | اسم کالا: کیک سفارشی خامه ای با کرایه | مقدار/تعداد: 1 | قیمت کل به تومان: 835250 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/06 | اسم کالا: لوله کشی فاضلاب | مقدار/تعداد: 1 | قیمت کل به تومان: 12000000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/06 | اسم کالا: لوله کشی فاضلاب | مقدار/تعداد: 1 | قیمت کل به تومان: 1300000 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/20 | اسم کالا: ران مرغ | مقدار/تعداد: 2080 | قیمت کل به تومان: 503300 | پرداخت شده: بانک مسکن
+
+تاریخ: 1404/05/20 | اسم کالا: فیله  مرغ | مقدار/تعداد: 5870 | قیمت کل به تومان: 1585000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: گوجه | مقدار/تعداد: 13520 | قیمت کل به تومان: 243346 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: پیاز سفید | مقدار/تعداد: 9560 | قیمت کل به تومان: 239000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: کاهو پیچ | مقدار/تعداد: 6280 | قیمت کل به تومان: 270400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: شارژ دستگاه کارتخوان | مقدار/تعداد: 1 | قیمت کل به تومان: 10000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: قارچ | مقدار/تعداد: 1750 | قیمت کل به تومان: 429975 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: دلمه رنگی | مقدار/تعداد: 160 | قیمت کل به تومان: 2400 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: سبزی | مقدار/تعداد: 3 | قیمت کل به تومان: 24000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: کاهو فرانسوی | مقدار/تعداد: 1 | قیمت کل به تومان: 70000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: سیب زمینی نیمه آماده | مقدار/تعداد: 40000 | قیمت کل به تومان: 6160000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/18 | اسم کالا: رنگ زعفران | مقدار/تعداد: 3 | قیمت کل به تومان: 119500 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/18 | اسم کالا: عصاره زعفران | مقدار/تعداد: 2 | قیمت کل به تومان: 180000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/18 | اسم کالا: قیف | مقدار/تعداد: 1 | قیمت کل به تومان: 50000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/18 | اسم کالا: ماسوره | مقدار/تعداد: 1 | قیمت کل به تومان: 20000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/20 | اسم کالا: پنیر موزارلا | مقدار/تعداد: 10000 | قیمت کل به تومان: 3087500 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: خامه | مقدار/تعداد: 2400 | قیمت کل به تومان: 598500 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: دیپ چدار مایع کالین | مقدار/تعداد: 800 | قیمت کل به تومان: 323000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: پنیر پیتزا | مقدار/تعداد: 10000 | قیمت کل به تومان: 2232500 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: پنیر پارمسان | مقدار/تعداد: 1000 | قیمت کل به تومان: 1377500 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/20 | اسم کالا: سیب زمینی نیمه آماده | مقدار/تعداد: 40000 | قیمت کل به تومان: 6160000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/02 | اسم کالا: قارچ | مقدار/تعداد: 1000 | قیمت کل به تومان: 100000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/21 | اسم کالا: نان مک همبرگر | مقدار/تعداد: 1 | قیمت کل به تومان: 480000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/21 | اسم کالا: نان تست | مقدار/تعداد: 3 | قیمت کل به تومان: 231000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/21 | اسم کالا: زبان گوساله | مقدار/تعداد: 10000 | قیمت کل به تومان: 6000000 | پرداخت شده: بانک ملی
+
+تاریخ: 1404/05/02 | اسم کالا: ظرف سس | مقدار/تعداد: 1500 | قیمت کل به تومان: نامشخص | پرداخت شده: نامشخص
+
+تاریخ: 1404/05/21 | اسم کالا: روغن کانولا ۱۸۰۰ گرمی | مقدار/تعداد: 3 | قیمت کل به تومان: 633000 | پرداخت شده: کارتخوان
+
+تاریخ: 1404/05/21 | اسم کالا: دستکش لاتکس آبی | مقدار/تعداد: 1 | قیمت کل به تومان: 115000 | پرداخت شده: کارتخوان`;
+
+
+
+    const lines = stockDataText.split('\n').filter(line => line.trim() !== '');
+
+    let addedCount = 0;
+
+    let skippedCount = 0;
+
+
+
+    for (const line of lines) {
+
+        try {
+
+            const parts = line.split('|').map(p => p.trim());
+
+            const dateStr = parts[0].replace('تاریخ:', '').trim();
+
+            const name = parts[1].replace('اسم کالا:', '').trim();
+
+            const qtyStr = parts.find(p => p.startsWith('مقدار/تعداد:')).replace('مقدار/تعداد:', '').trim();
+
+            const amountStr = parts.find(p => p.startsWith('قیمت کل به تومان:')).replace('قیمت کل به تومان:', '').trim();
+
+            const pay = parts.find(p => p.startsWith('پرداخت شده:')).replace('پرداخت شده:', '').trim();
+
+
+
+            if (qtyStr === 'نامشخص' || amountStr === 'نامشخص' || !/^\d{4}\/\d{2}\/\d{2}$/.test(dateStr)) {
+
+                skippedCount++;
+
+                continue;
+
+            }
+
+
+
+            const product = findProductByName(name);
+
+            if (!product) {
+
+                console.warn('Product not found for stock import, skipping:', name);
+
+                skippedCount++;
+
+                continue;
+
+            }
+
+
+
+            const newRecord = {
+
+                pid: product.id,
+
+                type: 'IN', // All are entries
+
+                qty: Number(qtyStr),
+
+                amount: Number(amountStr),
+
+                pay: pay,
+
+                dateStr: dateStr
+
+            };
+
+            
+
+            // Simple check to avoid duplicates during re-runs
+
+            const exists = db.stock.some(s => 
+
+                s.pid === newRecord.pid && 
+
+                s.dateStr === newRecord.dateStr && 
+
+                s.qty === newRecord.qty && 
+
+                s.amount === newRecord.amount
+
+            );
+
+
+
+            if (!exists) {
+
+                await addDoc(stockCol, newRecord);
+
+                addedCount++;
+
+            }
+
+
+
+        } catch (e) {
+
+            console.error("Error parsing or importing line:", line, e);
+
+            skippedCount++;
+
+        }
+
+    }
+
+    
+
+    alert(`${addedCount} رکورد انبار جدید با موفقیت اضافه شد. ${skippedCount} رکورد نادیده گرفته شد.`);
+
+    btn.textContent = 'بارگذاری سوابق انجام شد';
+
+    btn.style.backgroundColor = 'var(--accent)';
+
+}
+
+$('#bulkImportStockBtn').onclick = bulkImportStock;
+
+
+
+// Run the application
+
+main();
+
+
+
+</script>
+
+</body>
+
+</html>
